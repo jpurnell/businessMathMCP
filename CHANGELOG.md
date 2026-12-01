@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed (behavior)
+- **SwiftMCPServer `from: "6.0.0"` -> `from: "7.0.0"`: API keys stored as digests, not plaintext.**
+  SwiftMCPServer 7.0.0 converts `api-keys.json` to store a SHA-256 digest of each key rather than the
+  key itself (dual read: a file from an older build still verifies). No source change; `Package.swift`/
+  `Package.resolved` only. **Deploy per SwiftMCPServer `project/runbooks/APIKeyDigestRollout.md`:
+  redeploy, then run `<binary> --migrate-keys` once to convert the live `api-keys.json`** (it backs up
+  the plaintext file to `api-keys.json.pre-digest` first; existing keys keep working unchanged).
 - **SwiftMCPServer `from: "5.9.2"` -> `from: "6.0.0", traits: ["KitTransport"]`: moved to the kit HTTP transport.**
   Found missing from an outside-vantage probe run (`swiftpentest`) against the live server: no `Strict-Transport-Security`,
   `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` or `Cache-Control: no-store`, and a wildcard
