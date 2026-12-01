@@ -201,6 +201,8 @@ extension ExperimentError: @retroactive CallerVisibleError {
             return "The \(arm) arm's conversions (\(conversions)) must be between 0 and its observations (\(observations))."
         case .nonPositiveSampleSize(let size):
             return "The sample size per arm must be greater than zero; got \(size)."
+        case .unrepresentableSampleSize(let size):
+            return "The required sample size per arm, \(size), is not a representable count. Check that the effect size is not too small for a finite sample."
         }
     }
 }
