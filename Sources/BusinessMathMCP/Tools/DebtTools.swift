@@ -87,7 +87,7 @@ public struct CreateAmortizationScheduleTool: MCPToolHandler, Sendable {
             amortizationType: .levelPayment
         )
 
-        let schedule = debt.schedule()
+        let schedule = try debt.schedule()
         let periodsArray = schedule.periods.sorted()
 
         // Get the periodic payment amount (all payments are equal in level payment amortization)

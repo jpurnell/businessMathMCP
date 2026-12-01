@@ -28,12 +28,13 @@ let package = Package(
         // not what anybody wants from a dependency that is still moving.
         .package(
             url: "https://github.com/jpurnell/businessMath",
-            exact: "3.0.0-alpha.7"
+            exact: "3.0.0-alpha.20"
         ),
         // MCP Server framework (transport, auth, OAuth, session management)
         .package(
             url: "https://github.com/jpurnell/SwiftMCPServer.git",
-            from: "5.9.2"
+            from: "6.0.0",
+            traits: ["KitTransport"]
         ),
         // MCP SDK (fork 0.11.x — 2025-11-25 spec + Swift 6.4 concurrency fixes)
         .package(

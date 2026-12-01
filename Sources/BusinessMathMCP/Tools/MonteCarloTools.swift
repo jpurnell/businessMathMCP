@@ -425,8 +425,10 @@ public struct CreateDistributionTool: MCPToolHandler, Sendable {
             guard let p = getParam("p") else {
                 throw ToolError.invalidArguments("Geometric distribution requires 'p' (probability)")
             }
+            guard let dist = DistributionGeometric(p) else {
+                throw ToolError.invalidArguments("Geometric p must be in (0, 1] (got \(p))")
+            }
             distInfo = "Geometric(p=\(formatNumber(p, decimals: 4)))"
-            let dist = DistributionGeometric(p)
             for _ in 0..<sampleSize {
                 samples.append(Double(dist.next()))
             }
@@ -759,7 +761,10 @@ public struct RunMonteCarloTool: MCPToolHandler, Sendable {
                 guard let p = params["p"] else {
                     throw ToolError.invalidArguments("Geometric distribution requires 'p' (probability)")
                 }
-                simInput = SimulationInput(name: name, distribution: DistributionGeometric(p))
+                guard let geometricDist = DistributionGeometric(p) else {
+                    throw ToolError.invalidArguments("Geometric p must be in (0, 1] (got \(p))")
+                }
+                simInput = SimulationInput(name: name, distribution: geometricDist)
 
             case "rayleigh":
                 guard let mean = params["mean"] else {

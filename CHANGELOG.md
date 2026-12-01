@@ -5,6 +5,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (behavior)
+- **SwiftMCPServer `from: "5.9.2"` -> `from: "6.0.0", traits: ["KitTransport"]`: moved to the kit HTTP transport.**
+  Found missing from an outside-vantage probe run (`swiftpentest`) against the live server: no `Strict-Transport-Security`,
+  `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` or `Cache-Control: no-store`, and a wildcard
+  `Access-Control-Allow-Origin` despite requiring authentication. The kit transport (`SwiftHTTPService`/`SwiftTLSKit`,
+  pulled in only by the trait) sends all of those on every response, negotiates HTTP/2, rate-limits by default (30/s
+  burst 120 on authenticated routes, 1/s burst 30 on `/register`/`/token`/`/authorize`), and sends HSTS off by
+  default pending a deliberate `--hsts` turn-on. Resolves to SwiftMCPServer 6.2.0 (the latest 6.x; `from: "6.0.0"`
+  deliberately stays below 7.0.0's unrelated, breaking API-key-digest-at-rest change, a separate rollout).
+  **Deploy per SwiftMCPServer `project/runbooks/KitTransportRollout.md` (C4): first deploy carries `--hsts off`;
+  redeploy needed.**
+- **BusinessMath `exact: "3.0.0-alpha.7"` -> `exact: "3.0.0-alpha.20"`, forced by the trait above.** alpha.7's
+  `swift-crypto` floor (3.0.0) is incompatible with the kit transport's floor (5.1.2, from SwiftTLSKit); alpha.19
+  is the first BusinessMath prerelease that moves it. The thirteen-release jump brought three source breaks in
+  this package, all fixed here:
+  - `DistributionGeometric.init(_:)` became failable in alpha.8 (returns `nil` outside `(0, 1]` instead of storing
+    an unusable `p`). Both call sites (`MonteCarloTools.swift`, the `run_monte_carlo` and multi-variable simulation
+    paths) now unwrap it with a `guard let ... else { throw ToolError.invalidArguments(...) }`, matching every
+    other distribution's manual range check in the same `switch`.
+  - `DebtInstrument.schedule()` became throwing in alpha.16 (a custom amortization schedule whose payment count
+    does not match its period count now throws `BusinessMathError.mismatchedDimensions` instead of trapping or
+    silently dropping payments). `create_amortization_schedule` always builds `.levelPayment` instruments, which
+    cannot hit this path, but the call site now reads `try debt.schedule()`; `BusinessMathError` already conforms
+    to `CallerVisibleError` here, so a future `.custom` caller gets a real message, not a generic one.
+  - `ExperimentError` gained `.unrepresentableSampleSize(Double)` (a required per-arm size that is `infinity` or
+    too large for `Int`). Added the missing `switch` arm in `CallerVisibleErrors.swift`.
+  - Neither of alpha.17's two answer-changing fixes (`Graph.eigenvectorCentrality`, `Graph.louvainCommunities`)
+    is called by this package's own tool code; nothing here depends on either function's old or new behavior.
+  - 470/470 tests pass; quality gate 45/51 (6 not selected), no new findings.
+
 ### Security
 
 - **swift-nio 2.102.0 -> 2.105.0, swift-nio-ssl 2.37.4 -> 2.37.6, swift-nio-http2 1.46.0 (already latest),

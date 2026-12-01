@@ -1,5 +1,5 @@
 {
-  "originHash" : "c79f3c9d87b186f8ee1330eadf30e7a380c030a54bccf0e63aac7b7c8c40f947",
+  "originHash" : "fc53768a9970db79c65f9e8bd7aef9cdcbb6db95ebe2237469a8cd33310fe028",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/businessMath",
       "state" : {
-        "revision" : "13b842f19ab5edcfc635fc427c4479ed6de46e89",
-        "version" : "3.0.0-alpha.7"
+        "revision" : "9f9a1f061ad15877f4013601fea9f8fe5351b574",
+        "version" : "3.0.0-alpha.20"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-certificates.git",
       "state" : {
-        "revision" : "c8aece90ea05f9866bd392a5bf13b5cae56c0e03",
-        "version" : "1.20.0"
+        "revision" : "ac5e08be49ab662815859ef1029b757fa857ae2c",
+        "version" : "1.21.2"
       }
     },
     {
@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-crypto.git",
       "state" : {
-        "revision" : "95ba0316a9b733e92bb6b071255ff46263bbe7dc",
-        "version" : "3.15.1"
+        "revision" : "b0b1963823fe828065ef49c09c8c9489f43cf7be",
+        "version" : "5.2.0"
       }
     },
     {
@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/swift-identity.git",
       "state" : {
-        "revision" : "7b6424fd6ddd99c112a9efeab16de6e33f9a2e1a",
-        "version" : "0.7.1"
+        "revision" : "b9602a8d46ed9f1cea066ff90d3327567f3e9b1f",
+        "version" : "0.12.0"
       }
     },
     {
@@ -231,8 +231,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/swift-oauth.git",
       "state" : {
-        "revision" : "b0d30c7f03de9f89eb6f5505f5c9d2565f496bd8",
-        "version" : "1.0.0-beta.14"
+        "revision" : "064d3927fc1b7dd30bcf03bfe2481a192895f327",
+        "version" : "1.0.0-beta.17"
       }
     },
     {
@@ -290,12 +290,84 @@
       }
     },
     {
+      "identity" : "swiftenrollment",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:jpurnell/SwiftEnrollment.git",
+      "state" : {
+        "revision" : "9206817c9d21462e11eec826d13826aa92b31eec",
+        "version" : "0.1.3"
+      }
+    },
+    {
+      "identity" : "swifthttpservice",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/SwiftHTTPService.git",
+      "state" : {
+        "revision" : "fd41b0e940ddfef2e9f6f2768764a2c328ceafb8",
+        "version" : "1.1.0"
+      }
+    },
+    {
       "identity" : "swiftmcpserver",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftMCPServer.git",
       "state" : {
-        "revision" : "96b31cc4f4920512c50bd40ab306f78e46750a07",
-        "version" : "5.9.2"
+        "revision" : "10724cae4c630aeff2a1574d6c1ccdb3129811f1",
+        "version" : "6.2.0"
+      }
+    },
+    {
+      "identity" : "swiftoauthserver",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/SwiftOAuthServer.git",
+      "state" : {
+        "revision" : "842c390240c2b1e8d5f09570742943d36ee72c89",
+        "version" : "0.13.0"
+      }
+    },
+    {
+      "identity" : "swiftpasskeyserver",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:jpurnell/SwiftPasskeyServer.git",
+      "state" : {
+        "revision" : "3b79a35837337fa9796835713bd4b8fef0e78abd",
+        "version" : "0.11.0"
+      }
+    },
+    {
+      "identity" : "swiftqrcode",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/SwiftQRCode.git",
+      "state" : {
+        "revision" : "285e7344bb2d4181e37d2ff366d0aadbdec66572",
+        "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "swiftsqlite",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/SwiftSQLite.git",
+      "state" : {
+        "revision" : "83f271e2b9643ca3c5f74e627ce95ab6b43d0b3a",
+        "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "swifttlskit",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:jpurnell/SwiftTLSKit.git",
+      "state" : {
+        "revision" : "296242c2f9fb764434556427fe80ab70425a97c4",
+        "version" : "1.1.0"
+      }
+    },
+    {
+      "identity" : "swiftwebauthn",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:jpurnell/SwiftWebAuthn.git",
+      "state" : {
+        "revision" : "8a17653ff4acf02140b4e6e13b72cb5a13ecd9b9",
+        "version" : "0.3.0"
       }
     }
   ],
