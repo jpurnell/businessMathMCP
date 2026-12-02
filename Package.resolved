@@ -1,5 +1,5 @@
 {
-  "originHash" : "28e81f422ebd3cfb118863b0d4af79085e2460f3edf1e6306d3783e9df1cdc66",
+  "originHash" : "e888d37335a6fc96dd4a281295bea49e8d218d414806f714246198002e5ed597",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -312,8 +312,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftMCPServer.git",
       "state" : {
-        "revision" : "4fa37a4f8f4aea05a83d262a9eceaebc1499bac5",
-        "version" : "7.0.0"
+        "revision" : "70f7ee1b31d6eef7905d231d22dc42910d93660f",
+        "version" : "8.0.0"
       }
     },
     {
@@ -348,8 +348,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftSQLite.git",
       "state" : {
-        "revision" : "83f271e2b9643ca3c5f74e627ce95ab6b43d0b3a",
-        "version" : "0.1.0"
+        "revision" : "4e9a5d7321408379abc0c6a6b47bc37ea5f3134c",
+        "version" : "0.2.1"
       }
     },
     {
