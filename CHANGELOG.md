@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed (behavior)
+- **SwiftMCPServer `from: "7.0.0"` -> `from: "8.0.0"`: API keys move to an owner-only SQLite database (`api-keys.sqlite`).**
+  No source change; `Package.swift`/`Package.resolved` only. **Deploy per SwiftMCPServer `project/runbooks/KeyStoreSqliteRollout.md`:
+  build in a separate directory, rehearse the import on a copy, then in one owner-present window stop the service, install the binary,
+  run `<binary> --import-keys` once against the live key directory, and start it.** Until that import runs, a 8.0.0 server that finds
+  `api-keys.json` refuses every call. The old file is kept as `api-keys.json.imported-<date>`. Rolling back after the import loses keys
+  issued or revoked since.
 - **SwiftMCPServer `from: "6.0.0"` -> `from: "7.0.0"`: API keys stored as digests, not plaintext.**
   SwiftMCPServer 7.0.0 converts `api-keys.json` to store a SHA-256 digest of each key rather than the
   key itself (dual read: a file from an older build still verifies). No source change; `Package.swift`/
