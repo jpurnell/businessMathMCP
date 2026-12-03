@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **CI could not resolve packages.** The workflows now authenticate SSH-form (`git@github.com:`) dependency URLs as well as HTTPS ones.
+  `SPM_PRIVATE_DEPS_TOKEN` must also grant Contents: read on every private repository in the graph, not only SwiftMCPServer.
+
 ### Changed (behavior)
 - **SwiftMCPServer `from: "7.0.0"` -> `from: "8.0.0"`: API keys move to an owner-only SQLite database (`api-keys.sqlite`).**
   No source change; `Package.swift`/`Package.resolved` only. **Deploy per SwiftMCPServer `project/runbooks/KeyStoreSqliteRollout.md`:
