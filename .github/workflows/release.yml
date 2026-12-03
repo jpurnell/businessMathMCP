@@ -56,15 +56,18 @@ jobs:
         env:
           TOKEN: ${{ secrets.SPM_PRIVATE_DEPS_TOKEN }}
         run: |
-          # SwiftMCPServer is a private repository, and the default GITHUB_TOKEN is scoped
-          # to this repository only. Without this, SwiftPM's clone fails with
+          # SwiftMCPServer and several of its dependencies are private (SwiftOAuthServer, SwiftQRCode,
+          # SwiftPasskeyServer, SwiftEnrollment, SwiftDiagnosticsKit), and the default GITHUB_TOKEN is
+          # scoped to this repository only. The token needs Contents: read on all of them, or the clone fails with
           # "could not read Username for 'https://github.com': terminal prompts disabled",
           # which names neither the repository nor the remedy.
           if [ -z "$TOKEN" ]; then
-            echo "::error::SPM_PRIVATE_DEPS_TOKEN is not set. SwiftMCPServer is a private dependency and cannot be resolved without a token granting it Contents: read."
+            echo "::error::SPM_PRIVATE_DEPS_TOKEN is not set. SwiftMCPServer and several of its dependencies are private and need a token granting Contents: read on each."
             exit 1
           fi
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          # Some manifests in the graph name their dependencies over SSH; the runner has no SSH key.
+          git config --global --add url."https://x-access-token:${TOKEN}@github.com/".insteadOf "git@github.com:"
           echo "Configured git to authenticate github.com clones"
 
       - name: Get version from tag
