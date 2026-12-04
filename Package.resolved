@@ -1,5 +1,5 @@
 {
-  "originHash" : "e888d37335a6fc96dd4a281295bea49e8d218d414806f714246198002e5ed597",
+  "originHash" : "819bb058ea4222ad459beb03233ab575bd29dba96c37e9ef89e9ce941c4b8a32",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -312,8 +312,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftMCPServer.git",
       "state" : {
-        "revision" : "70f7ee1b31d6eef7905d231d22dc42910d93660f",
-        "version" : "8.0.0"
+        "revision" : "a0efa22fa4c59b8beb27f2adeceba12f86ed6ebf",
+        "version" : "8.1.0"
       }
     },
     {
@@ -341,6 +341,15 @@
       "state" : {
         "revision" : "285e7344bb2d4181e37d2ff366d0aadbdec66572",
         "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "swiftsecurefilestore",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/SwiftSecureFileStore.git",
+      "state" : {
+        "revision" : "e6dff6ea669816a7cb1dfb326fafff085c90864e",
+        "version" : "0.1.1"
       }
     },
     {
