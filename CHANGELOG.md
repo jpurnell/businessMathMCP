@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- SwiftMCPServer 8.1.0: server info reports the authentication the listener actually enforces.
+
 ### Fixed
 - **CI could not resolve packages.** The workflows now authenticate SSH-form (`git@github.com:`) dependency URLs as well as HTTPS ones.
   `SPM_PRIVATE_DEPS_TOKEN` must also grant Contents: read on every private repository in the graph, not only SwiftMCPServer.

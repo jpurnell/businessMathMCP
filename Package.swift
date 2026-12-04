@@ -33,7 +33,7 @@ let package = Package(
         // MCP Server framework (transport, auth, OAuth, session management)
         .package(
             url: "https://github.com/jpurnell/SwiftMCPServer.git",
-            from: "8.0.0",
+            from: "8.1.0",
             traits: ["KitTransport"]
         ),
         // MCP SDK (fork 0.11.x — 2025-11-25 spec + Swift 6.4 concurrency fixes)
