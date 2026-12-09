@@ -1,5 +1,5 @@
 {
-  "originHash" : "819bb058ea4222ad459beb03233ab575bd29dba96c37e9ef89e9ce941c4b8a32",
+  "originHash" : "fe4544ad7b3226387018117a124ba0cec15bd46089dd7f1d24a9f02ad8cb976c",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/swift-identity.git",
       "state" : {
-        "revision" : "b9602a8d46ed9f1cea066ff90d3327567f3e9b1f",
-        "version" : "0.12.0"
+        "revision" : "c22e5f1f96cb41a9ae61f0a013b88dc547fbb7f6",
+        "version" : "0.16.0"
       }
     },
     {
@@ -231,8 +231,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/swift-oauth.git",
       "state" : {
-        "revision" : "064d3927fc1b7dd30bcf03bfe2481a192895f327",
-        "version" : "1.0.0-beta.17"
+        "revision" : "5a1321dd301516615585e6f3263fba5315dbd2c1",
+        "version" : "1.0.0-beta.20"
       }
     },
     {
@@ -294,8 +294,8 @@
       "kind" : "remoteSourceControl",
       "location" : "git@github.com:jpurnell/SwiftEnrollment.git",
       "state" : {
-        "revision" : "9206817c9d21462e11eec826d13826aa92b31eec",
-        "version" : "0.1.3"
+        "revision" : "f67060143a7afb8f48a29b5e84a8c96649f8c759",
+        "version" : "0.4.1"
       }
     },
     {
@@ -303,8 +303,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftHTTPService.git",
       "state" : {
-        "revision" : "fd41b0e940ddfef2e9f6f2768764a2c328ceafb8",
-        "version" : "1.1.0"
+        "revision" : "b7155dfb17d7a5bbe9ee0df0f3bb6525a7541d90",
+        "version" : "2.0.0"
       }
     },
     {
@@ -312,8 +312,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftMCPServer.git",
       "state" : {
-        "revision" : "a0efa22fa4c59b8beb27f2adeceba12f86ed6ebf",
-        "version" : "8.1.0"
+        "revision" : "7889e0771301775346854f7ba6108eb824ceeffc",
+        "version" : "9.0.0"
       }
     },
     {
@@ -321,8 +321,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftOAuthServer.git",
       "state" : {
-        "revision" : "842c390240c2b1e8d5f09570742943d36ee72c89",
-        "version" : "0.13.0"
+        "revision" : "a86f11c38281730723b0b69d26e74dcc69978217",
+        "version" : "0.16.1"
       }
     },
     {
@@ -330,8 +330,8 @@
       "kind" : "remoteSourceControl",
       "location" : "git@github.com:jpurnell/SwiftPasskeyServer.git",
       "state" : {
-        "revision" : "3b79a35837337fa9796835713bd4b8fef0e78abd",
-        "version" : "0.11.0"
+        "revision" : "a0ad4ce56d626b22192e883886da81f93256bd64",
+        "version" : "0.21.1"
       }
     },
     {
@@ -348,8 +348,17 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/SwiftSecureFileStore.git",
       "state" : {
-        "revision" : "e6dff6ea669816a7cb1dfb326fafff085c90864e",
-        "version" : "0.1.1"
+        "revision" : "eb02c9f2da3992eaa884d03917d4d3cb134b1e70",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swiftsigning",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/SwiftSigning.git",
+      "state" : {
+        "revision" : "3d172e2833e6d069c9084687adce4eeb59807e8d",
+        "version" : "0.3.0"
       }
     },
     {
@@ -366,8 +375,8 @@
       "kind" : "remoteSourceControl",
       "location" : "git@github.com:jpurnell/SwiftTLSKit.git",
       "state" : {
-        "revision" : "296242c2f9fb764434556427fe80ab70425a97c4",
-        "version" : "1.1.0"
+        "revision" : "9177e01a40c69cc45d84c0e02f01ec83cd4c8c11",
+        "version" : "2.0.0"
       }
     },
     {
@@ -375,8 +384,8 @@
       "kind" : "remoteSourceControl",
       "location" : "git@github.com:jpurnell/SwiftWebAuthn.git",
       "state" : {
-        "revision" : "8a17653ff4acf02140b4e6e13b72cb5a13ecd9b9",
-        "version" : "0.3.0"
+        "revision" : "16f58797c55f80ac9c1eb65bffcb4363f36fa21b",
+        "version" : "0.5.1"
       }
     }
   ],

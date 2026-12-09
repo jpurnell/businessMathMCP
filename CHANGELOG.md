@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-09
+
+**Major: TLS key exchange default narrowed (SwiftMCPServer 9.0.0), and the API-key store moved to SQLite (8.0.0, carried here for the first time in a release).** No source or test change in this repository; `Package.swift` and `Package.resolved` only.
+
+### Changed (behavior)
+- **SwiftMCPServer `from: "8.1.0"` -> `from: "9.0.0"` (traits `KitTransport`), with SwiftHTTPService 2.0.0 and SwiftTLSKit 2.0.0.** A TLS listener (`--tls-cert`/`--tls-key`) now offers X25519MLKEM768 then secp384r1 and nothing else. A client offering only x25519 and secp256r1 (an older OpenSSL or Go build) is refused in the handshake with `handshake_failure`; under TLS 1.2 a P-384 leaf is not served to a client without secp384r1. Current macOS URLSession and the owner's Swift client connect on TLS 1.3 with the hybrid group. A listener without TLS is unaffected. This server's `main.swift` sets no `serviceOptions`, so the new `HTTPServiceOptions.keyExchangeGroups = .libraryDefault` escape hatch is not exposed through any flag or setting here; widening the list needs a one-line source change (`.serviceOptions(...)` on the builder) and a rebuild.
+- **Deploy notes (operator).** No new CLI flag, config key, port or file format in 9.0.0. Carried from the unreleased 8.x work below: first start on this build requires `--import-keys` once against the live key directory (see the 8.0.0 entry). Redeploy needed for the TLS change; nothing was deployed by this change.
+- Dependencies resolved: SwiftMCPServer 8.1.0 -> 9.0.0 and what moves with it (see `Package.resolved`).
+
 ### Changed
 - SwiftMCPServer 8.1.0: server info reports the authentication the listener actually enforces.
 
@@ -406,7 +415,8 @@ was not.
   functions as MCP tools over stdio, with `TypeMarshalling` translating between JSON
   arguments and the library's Swift types.
 
-[Unreleased]: https://github.com/jpurnell/businessMathMCP/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/jpurnell/businessMathMCP/compare/v1.0.0...v4.0.0
 [3.0.0]: https://github.com/jpurnell/businessMathMCP/compare/v1.0.0...v3.0.0
 [smcp-5]: https://github.com/jpurnell/SwiftMCPServer/blob/main/CHANGELOG.md#500---2026-10-04
 [1.0.0]: https://github.com/jpurnell/businessMathMCP/releases/tag/v1.0.0

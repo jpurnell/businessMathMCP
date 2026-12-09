@@ -66,6 +66,10 @@ businessmath-mcp-server --http 8080 --host 0.0.0.0
 > connections from other machines — a remote client, a container's published port — add
 > `--host 0.0.0.0`. Behind a reverse proxy on the same machine, leave it on loopback.
 
+> **TLS key exchange (SwiftMCPServer 9.0.0).** With `--tls-cert`/`--tls-key` the listener offers
+> X25519MLKEM768 then secp384r1 only. A client that offers just x25519 and secp256r1 is refused in
+> the handshake. A listener without TLS is unaffected.
+
 ### Key Management
 
 ```bash
