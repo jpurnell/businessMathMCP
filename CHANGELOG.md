@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (behavior)
+- **The server now refuses to listen beyond loopback without enforced authentication.** `main.swift` adds
+  `.refuseUnauthenticatedExposure()`. Started with `--host` set to a non-loopback address while authentication
+  is off (for example `MCP_AUTH_REQUIRED=false`), it prints why and exits with status 1. Nothing on the command
+  line or in the environment turns this off. Stdio, loopback listeners and authenticated listeners are unaffected.
+  **Operator note:** check the launch configuration for `MCP_AUTH_REQUIRED=false` before redeploying.
+- SwiftMCPServer `from: "9.0.0"` -> `from: "9.1.0"` (traits `KitTransport`). `Package.resolved` moves only
+  SwiftMCPServer; SwiftOAuthServer was already at the 0.16.1 it requires.
+
 ## [4.0.0] - 2026-12-09
 
 **Major: TLS key exchange default narrowed (SwiftMCPServer 9.0.0), and the API-key store moved to SQLite (8.0.0, carried here for the first time in a release).** No source or test change in this repository; `Package.swift` and `Package.resolved` only.
