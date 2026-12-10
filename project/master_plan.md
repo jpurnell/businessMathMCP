@@ -47,7 +47,7 @@ Sources/BusinessMathMCPServer/
 | Package | Role |
 |---|---|
 | `BusinessMath` | the computation being served |
-| [`SwiftMCPServer`](../../../Tools/SwiftMCPServer/project/master_plan.md) 5.x | transport, auth, session management, the formula evaluator, and the rule for what an error may tell a caller |
+| [`SwiftMCPServer`](../../../Tools/SwiftMCPServer/project/master_plan.md) 9.x | transport, auth, session management, the formula evaluator, and the rule for what an error may tell a caller |
 | `swift-sdk` (fork, 0.11.x) | MCP protocol — 2025-11-25 spec |
 | `swift-numerics` | shared numeric support |
 | `swift-docc-plugin` | documentation |
@@ -55,9 +55,10 @@ Sources/BusinessMathMCPServer/
 The server is assembled declaratively: `main.swift` is a single
 `MCPServer.builder()` chain supplying a name, instructions, `allToolHandlers()`,
 a `ResourceProvider` and a `PromptProvider`. No transport, framing, or
-authentication code lives here.
+authentication code lives here. The chain ends with `.refuseUnauthenticatedExposure()`, so a
+listener beyond loopback without enforced authentication does not start (SwiftMCPServer 9.1.0).
 
-Two files sit between the tools and SwiftMCPServer 5.x (added 2026-10-04):
+Two files sit between the tools and SwiftMCPServer (added 2026-10-04):
 
 | File | What it is |
 |---|---|
@@ -151,7 +152,7 @@ encode the decoder's actual behaviour rather than the documented one.
 
 ---
 
-**Last Updated:** 2026-12-09 — released 4.0.0 on SwiftMCPServer 9.0.0 (TLS key exchange narrowed to X25519MLKEM768 then secp384r1; no source change; CHANGELOG 4.0.0; README TLS note). Previously 2026-11-22 — swift-nio 2.105.0, swift-nio-ssl 2.37.6 (Package.resolved; see CHANGELOG Security; nothing else reconciled). Previously 2026-10-04 — reconciled against the SwiftMCPServer 5.0.0 migration:
+**Last Updated:** 2026-12-10 — SwiftMCPServer 9.1.0 and `.refuseUnauthenticatedExposure()` (dependency table and architecture note; unreleased, not deployed). Previously 2026-12-09 — released 4.0.0 on SwiftMCPServer 9.0.0 (TLS key exchange narrowed to X25519MLKEM768 then secp384r1; no source change; CHANGELOG 4.0.0; README TLS note). Previously 2026-11-22 — swift-nio 2.105.0, swift-nio-ssl 2.37.6 (Package.resolved; see CHANGELOG Security; nothing else reconciled). Previously 2026-10-04 — reconciled against the SwiftMCPServer 5.0.0 migration:
 file and test counts, the dependency table, the two new files between the tools and the
 framework, a Current Status entry that says what is and is not deployed, two more
 "unexercised tool" findings under Priorities, and three roadmap candidates. Previously
