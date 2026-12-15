@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-15
+
+Patch. Dependency floor raised; no source change beyond the reported server version. This release also carries the SwiftMCPServer 9.1.0 and 9.1.1 changes listed below, which had not been released: the listener refusal in particular is a behavior change that reaches a deployment at this version.
+
+### Changed (SwiftMCPServer 9.1.3)
+- SwiftMCPServer `from: "9.1.1"` -> `from: "9.1.3"` (traits `KitTransport` unchanged). 9.1.2 moved SwiftSQLite to 1.0.0 and 9.1.3 moved swift-oauth to 1.0.0-rc.1; both are dependency-only releases with no API this package uses changed, so no migration was needed. No other floor changed; resolution did not require it.
+- **Behavior that reaches a client at this update** (swift-oauth's, not changed here): every authorization redirect carries `iss` (RFC 9207), and a native client that registers with a secret is registered as public (RFC 8252 section 8.5). The OAuth database moves to schema 13 when first opened, one way.
+- `Package.resolved` moved with a full `swift package update` (no overrides): SwiftMCPServer 9.1.1 -> 9.1.3, swift-oauth beta.20 -> 1.0.0-rc.1, SwiftSQLite 0.2.1 -> 1.0.0, SwiftOAuthServer 0.16.1 -> 0.16.6, swift-identity 0.16.0 -> 1.0.0, SwiftSigning 0.3.0 -> 1.1.0, SwiftPasskeyServer 0.21.1 -> 1.0.0, SwiftEnrollment 0.4.1 -> 1.0.1, SwiftWebAuthn 0.5.1 -> 1.0.0, SwiftQRCode 0.1.0 -> 1.0.0, swift-nio 2.105.0 -> 2.106.0, swift-nio-ssl 2.37.6 -> 2.38.1, plus smaller transitive moves (see `Package.resolved`).
+- Server version reported to clients: 4.0.0 -> 4.0.1.
+
+### Tests
+- 470 tests in 50 suites pass (unchanged from 4.0.0; `swift test` against exactly the committed `Package.resolved`).
+
+
 ### Fixed (SwiftMCPServer 9.1.1)
 - A server that cannot start (port in use, unusable certificate, bad flag) now writes why and exits with status 1 instead of crashing.
 
@@ -427,7 +441,8 @@ was not.
   functions as MCP tools over stdio, with `TypeMarshalling` translating between JSON
   arguments and the library's Swift types.
 
-[Unreleased]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.1...HEAD
+[4.0.1]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/jpurnell/businessMathMCP/compare/v1.0.0...v4.0.0
 [3.0.0]: https://github.com/jpurnell/businessMathMCP/compare/v1.0.0...v3.0.0
 [smcp-5]: https://github.com/jpurnell/SwiftMCPServer/blob/main/CHANGELOG.md#500---2026-10-04
