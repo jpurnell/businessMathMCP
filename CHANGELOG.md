@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [4.0.2] - 2026-12-18
+
+Patch. Dependency floor raised; no source change beyond the reported server version.
+
+### Changed (SwiftMCPServer 9.2.0)
+- SwiftMCPServer `from: "9.1.3"` -> `from: "9.2.0"` (traits `KitTransport` unchanged). 9.2.0 adds token revocation (RFC 7009): a server built with `MCP_OAUTH_ENABLED=true` serves `POST /revoke` and advertises `revocation_endpoint`. Nothing is switched on by this change: OAuth stays off unless `MCP_OAUTH_ENABLED=true`, and this package passes no `OAuthServer` of its own. `/revoke` is now a reserved path (this package registers no custom route there). No API this package uses changed, so no migration was needed.
+- **One-way schema upgrade when OAuth is enabled.** swift-oauth 1.1.1 takes the OAuth SQLite store (`oauth.db`) to schema 14 on first start (a nullable column on two tables). Back the file up before the first start of 4.0.2 with OAuth enabled.
+- `Package.resolved` moved with `swift package update SwiftMCPServer` only: SwiftMCPServer 9.1.3 -> 9.2.0, swift-oauth 1.0.0-rc.1 -> 1.1.1, SwiftOAuthServer 0.16.6 -> 1.0.1. No other pin moved.
+- Server version reported to clients: 4.0.1 -> 4.0.2.
+
+### Tests
+- 470 tests in 50 suites pass (unchanged; `swift test` against exactly the committed `Package.resolved`).
+
 ## [4.0.1] - 2026-12-15
 
 Patch. Dependency floor raised; no source change beyond the reported server version. This release also carries the SwiftMCPServer 9.1.0 and 9.1.1 changes listed below, which had not been released: the listener refusal in particular is a behavior change that reaches a deployment at this version.
@@ -441,7 +454,8 @@ was not.
   functions as MCP tools over stdio, with `TypeMarshalling` translating between JSON
   arguments and the library's Swift types.
 
-[Unreleased]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.1...HEAD
+[Unreleased]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.2...HEAD
+[4.0.2]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.1...v4.0.2
 [4.0.1]: https://github.com/jpurnell/businessMathMCP/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/jpurnell/businessMathMCP/compare/v1.0.0...v4.0.0
 [3.0.0]: https://github.com/jpurnell/businessMathMCP/compare/v1.0.0...v3.0.0

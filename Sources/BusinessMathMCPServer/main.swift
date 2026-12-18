@@ -4,7 +4,7 @@ import SwiftMCPServer
 
 try await MCPServer.builder()
     .serverName("BusinessMath MCP Server")
-    .serverVersion("4.0.1")
+    .serverVersion("4.0.2")
     .serverInstructions("""
         Comprehensive business mathematics, financial modeling, Monte Carlo simulation, and advanced analytics server.
 

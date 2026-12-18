@@ -29,7 +29,7 @@ dependencies: [
 ]
 ```
 
-This server is built on SwiftMCPServer version 9.1.3 or later (with its `KitTransport` trait).
+This server is built on SwiftMCPServer version 9.2.0 or later (with its `KitTransport` trait).
 
 ## Quick Start: Claude Code Integration
 
